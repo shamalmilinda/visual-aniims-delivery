@@ -1,0 +1,970 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080b12">
+
+<title>Access Expired</title>
+<link rel="icon" href="assets/VISUAL ANIIMS.jpg" type="image/gif/png/jpg">
+
+<style>
+
+/* ==============================
+   RESET & VARIABLES
+============================== */
+
+:root{
+    --background:#080b12;
+    --surface:#111722;
+    --text:#ffffff;
+    --muted:#9ca3af;
+    --border:rgba(255,255,255,0.10);
+    --danger:#f87171;
+    --whatsapp:#25D366;
+}
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:Arial, Helvetica, sans-serif;
+    background:var(--background);
+    color:var(--text);
+
+    min-height:100vh;
+    min-height:100dvh;
+
+    display:flex;
+    flex-direction:column;
+
+    overflow-x:hidden;
+    isolation:isolate;
+}
+
+a{
+    color:inherit;
+    text-decoration:none;
+}
+
+button{
+    font:inherit;
+}
+
+button:focus-visible{
+    outline:2px solid white;
+    outline-offset:5px;
+}
+
+/* ==============================
+   ANIMATED BACKGROUND
+============================== */
+
+.background{
+    position:fixed;
+    inset:0;
+    overflow:hidden;
+    pointer-events:none;
+    z-index:-1;
+}
+
+.glow{
+    position:absolute;
+    border-radius:50%;
+    filter:blur(110px);
+    animation:floatGlow 12s ease-in-out infinite alternate;
+}
+
+.glow-one{
+    width:clamp(250px,45vw,650px);
+    aspect-ratio:1;
+    background:rgba(220,38,38,0.10);
+    top:-20%;
+    left:-15%;
+}
+
+.glow-two{
+    width:clamp(250px,40vw,550px);
+    aspect-ratio:1;
+    background:rgba(65,100,255,0.12);
+    bottom:-20%;
+    right:-10%;
+    animation-delay:-5s;
+}
+
+.grid-background{
+    position:absolute;
+    inset:0;
+
+    background-image:
+        linear-gradient(
+            rgba(255,255,255,0.025) 1px,
+            transparent 1px
+        ),
+        linear-gradient(
+            90deg,
+            rgba(255,255,255,0.025) 1px,
+            transparent 1px
+        );
+
+    background-size:60px 60px;
+
+    mask-image:linear-gradient(
+        to bottom,
+        black,
+        transparent
+    );
+}
+
+/* ==============================
+   HEADER
+============================== */
+
+header{
+    width:100%;
+    border-bottom:1px solid var(--border);
+    background:rgba(8,11,18,0.65);
+    backdrop-filter:blur(20px);
+    -webkit-backdrop-filter:blur(20px);
+}
+
+.navbar{
+    width:min(100%,1440px);
+    margin:auto;
+
+    min-height:85px;
+    padding:18px clamp(18px,5vw,65px);
+
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:15px;
+}
+
+.brand{
+    display:flex;
+    align-items:center;
+    gap:13px;
+}
+
+.logo{
+    width:46px;
+    height:46px;
+    flex-shrink:0;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    background:transparent;
+    border-radius:12px;
+    overflow:hidden;
+}
+
+.logo img{
+    width:100%;
+    height:100%;
+    object-fit:contain;
+    display:block;
+}
+
+@media(max-width:480px){
+    .logo{
+        width:40px;
+        height:40px;
+    }
+}
+.brand-name{
+    font-size:clamp(14px,2vw,19px);
+    font-weight:800;
+    letter-spacing:1.5px;
+}
+
+.brand-description{
+    font-size:10px;
+    color:var(--muted);
+    letter-spacing:2px;
+    margin-top:5px;
+}
+
+.portal-label{
+    color:var(--muted);
+    font-size:12px;
+}
+
+/* ==============================
+   MAIN CONTENT
+============================== */
+
+main{
+    flex:1;
+
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+
+    padding:clamp(30px,6vw,80px)
+            clamp(16px,4vw,30px);
+
+    gap:25px;
+}
+
+/* ==============================
+   EXPIRED CARD
+============================== */
+
+.expired-card{
+    width:100%;
+    max-width:580px;
+
+    text-align:center;
+
+    padding:clamp(24px,5vw,45px);
+
+    border-radius:26px;
+    border:1px solid var(--border);
+
+    background:linear-gradient(
+        145deg,
+        rgba(255,255,255,0.065),
+        rgba(255,255,255,0.025)
+    );
+
+    backdrop-filter:blur(25px);
+    -webkit-backdrop-filter:blur(25px);
+
+    box-shadow:
+        0 25px 80px rgba(0,0,0,0.3),
+        inset 0 1px 0 rgba(255,255,255,0.05);
+
+    animation:fadeUp 0.8s ease both;
+}
+
+/* ==============================
+   LOCK ICON
+============================== */
+
+.lock-icon{
+    width:clamp(75px,15vw,95px);
+    aspect-ratio:1;
+
+    display:grid;
+    place-items:center;
+
+    margin:0 auto 25px;
+
+    border-radius:50%;
+
+    background:rgba(248,113,113,0.07);
+    border:1px solid rgba(248,113,113,0.20);
+
+    color:var(--danger);
+
+    box-shadow:0 0 35px rgba(248,113,113,0.08);
+
+    animation:pulse 3s infinite;
+}
+
+.lock-icon svg{
+    width:38px;
+    height:38px;
+}
+
+/* ==============================
+   STATUS
+============================== */
+
+.status-badge{
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+
+    padding:8px 14px;
+    margin-bottom:22px;
+
+    border-radius:50px;
+
+    background:rgba(248,113,113,0.08);
+    border:1px solid rgba(248,113,113,0.20);
+
+    color:var(--danger);
+    font-size:11px;
+    font-weight:600;
+    letter-spacing:1px;
+}
+
+.status-dot{
+    width:7px;
+    height:7px;
+    border-radius:50%;
+    background:var(--danger);
+}
+
+/* ==============================
+   HEADINGS & TEXT
+============================== */
+
+h1{
+    font-size:clamp(28px,5vw,42px);
+    line-height:1.15;
+    letter-spacing:-1.5px;
+    margin-bottom:18px;
+}
+
+.description{
+    color:var(--muted);
+    font-size:clamp(13px,2vw,15px);
+    line-height:1.9;
+}
+
+.separator{
+    height:1px;
+    background:var(--border);
+    margin:28px 0;
+}
+
+.support-text{
+    color:var(--muted);
+    font-size:13px;
+    line-height:1.8;
+    margin-bottom:25px;
+}
+
+/* ==============================
+   BUTTONS
+============================== */
+
+.actions{
+    display:flex;
+    flex-direction:column;
+    gap:13px;
+}
+
+.btn{
+    width:100%;
+    min-height:56px;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:10px;
+
+    padding:15px 18px;
+
+    border-radius:13px;
+    border:1px solid transparent;
+
+    font-size:14px;
+    font-weight:700;
+    line-height:1.5;
+
+    cursor:pointer;
+    transition:0.3s ease;
+}
+
+.btn svg{
+    width:20px;
+    height:20px;
+    flex-shrink:0;
+}
+
+.btn-whatsapp{
+    background:var(--whatsapp);
+    color:#071b10;
+
+    box-shadow:0 5px 25px
+        rgba(37,211,102,0.12);
+}
+
+.btn-website{
+    background:rgba(255,255,255,0.035);
+    color:white;
+    border-color:var(--border);
+}
+
+@media(hover:hover){
+
+    .btn-whatsapp:hover{
+        background:#20bd5a;
+        transform:translateY(-3px);
+        box-shadow:0 8px 30px
+            rgba(37,211,102,0.25);
+    }
+
+    .btn-website:hover{
+        background:rgba(255,255,255,0.09);
+        transform:translateY(-3px);
+    }
+
+}
+
+.btn:active{
+    transform:scale(0.98);
+}
+
+/* ==============================
+   THANK YOU MESSAGE
+============================== */
+
+.thank-you{
+    text-align:center;
+    font-size:12px;
+    color:var(--muted);
+    line-height:1.8;
+
+    animation:fadeUp 1s 0.2s ease both;
+}
+
+/* ==============================
+   FOOTER
+============================== */
+
+footer{
+    width:100%;
+    border-top:1px solid var(--border);
+}
+
+.footer-inner{
+    width:min(100%,1440px);
+    margin:auto;
+
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+
+    gap:15px;
+
+    padding:24px clamp(18px,5vw,65px);
+
+    color:var(--muted);
+    font-size:11px;
+}
+
+.footer-brand{
+    font-weight:600;
+    letter-spacing:1.5px;
+}
+
+/* ==============================
+   NOTIFICATION
+============================== */
+
+.toast{
+    position:fixed;
+    bottom:20px;
+    right:20px;
+
+    width:min(350px,calc(100% - 40px));
+
+    padding:18px;
+
+    border-radius:13px;
+    border:1px solid var(--border);
+
+    background:#151d2b;
+
+    font-size:13px;
+    line-height:1.6;
+
+    opacity:0;
+    visibility:hidden;
+    transform:translateY(20px);
+
+    transition:0.3s ease;
+    z-index:100;
+}
+
+.toast.show{
+    opacity:1;
+    visibility:visible;
+    transform:translateY(0);
+}
+
+/* ==============================
+   ANIMATIONS
+============================== */
+
+@keyframes fadeUp{
+    from{
+        opacity:0;
+        transform:translateY(22px);
+    }
+
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+@keyframes floatGlow{
+    from{
+        transform:translate(0,0);
+    }
+
+    to{
+        transform:translate(100px,60px);
+    }
+}
+
+@keyframes pulse{
+    0%,100%{
+        transform:scale(1);
+    }
+
+    50%{
+        transform:scale(1.05);
+    }
+}
+
+/* ==============================
+   RESPONSIVE DESIGN
+============================== */
+
+@media(max-width:768px){
+
+    .navbar{
+        min-height:75px;
+    }
+
+    main{
+        gap:22px;
+    }
+
+}
+
+@media(max-width:480px){
+
+    .navbar{
+        padding:15px 18px;
+    }
+
+    .logo{
+        width:40px;
+        height:40px;
+    }
+
+    .brand-description{
+        font-size:8px;
+        letter-spacing:1px;
+    }
+
+    .portal-label{
+        display:none;
+    }
+
+    .expired-card{
+        border-radius:20px;
+    }
+
+    .btn{
+        min-height:52px;
+        font-size:13px;
+    }
+
+    .footer-inner{
+        flex-direction:column;
+        text-align:center;
+        gap:10px;
+    }
+
+}
+
+@media(max-width:340px){
+
+    .expired-card{
+        padding:20px 16px;
+    }
+
+    .brand-name{
+        letter-spacing:0.5px;
+    }
+
+}
+
+@media(max-height:600px) and (orientation:landscape){
+
+    main{
+        justify-content:flex-start;
+        padding-top:25px;
+        padding-bottom:25px;
+    }
+
+}
+
+@media(prefers-reduced-motion:reduce){
+
+    *,
+    *::before,
+    *::after{
+        animation:none !important;
+        transition:none !important;
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- Animated Background -->
+
+<div class="background" aria-hidden="true">
+    <div class="glow glow-one"></div>
+    <div class="glow glow-two"></div>
+    <div class="grid-background"></div>
+</div>
+
+<!-- Header -->
+
+<header>
+
+    <nav class="navbar">
+
+        <div class="brand">
+
+            <div class="logo">
+    <img src="assets/VISUAL ANIIMS.jpg" alt="VISUAL ANIIMS Logo">
+</div>
+
+            <div>
+
+                <div class="brand-name">
+                    VISUAL ANIIMS
+                </div>
+
+                <div class="brand-description">
+                    CLIENT DELIVERY PORTAL
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="portal-label">
+            Client Portal
+        </div>
+
+    </nav>
+
+</header>
+
+<!-- Main Content -->
+
+<main>
+
+    <section class="expired-card">
+
+        <!-- Lock Icon -->
+
+        <div class="lock-icon">
+
+            <svg viewBox="0 0 24 24"
+                 fill="none"
+                 stroke="currentColor"
+                 stroke-width="1.5"
+                 stroke-linecap="round"
+                 stroke-linejoin="round">
+
+                <rect x="3" y="11"
+                      width="18" height="11"
+                      rx="2"/>
+
+                <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+
+                <circle cx="12" cy="16" r="1"/>
+
+                <path d="M12 17v2"/>
+
+            </svg>
+
+        </div>
+
+        <!-- Status -->
+
+        <div class="status-badge">
+            <span class="status-dot"></span>
+            ACCESS EXPIRED
+        </div>
+
+        <h1>Project Access Expired.</h1>
+
+        <p class="description">
+
+            The 48 hour download availability
+            period for your project has ended.
+
+            Project files are no longer available
+            through this portal.
+
+        </p>
+
+        <div class="separator"></div>
+
+        <p class="support-text">
+
+            Need access to your project again?<br>
+            Please contact our team to request
+            renewed access.
+
+        </p>
+
+        <!-- Action Buttons -->
+
+        <div class="actions">
+
+            <!-- WhatsApp Button -->
+
+            <button type="button"
+                    class="btn btn-whatsapp"
+                    id="whatsappBtn">
+
+                <svg viewBox="0 0 24 24"
+                     fill="none"
+                     stroke="currentColor"
+                     stroke-width="1.8"
+                     stroke-linecap="round"
+                     stroke-linejoin="round">
+
+                    <path d="M21 11.5a9 9 0 0 1-9 9
+                             9 9 0 0 1-4-.9L3 21l1.4-5
+                             a9 9 0 1 1 16.6-4.5z"/>
+
+                    <path d="M8 8c0 4 4 8 8 8l1-2-3-2-1 1
+                             c-2-1-3-2-3-3l1-1-2-3z"/>
+
+                </svg>
+
+                Request Project Access
+
+            </button>
+
+            <!-- Main Website -->
+
+            <button type="button"
+                    class="btn btn-website"
+                    id="websiteBtn">
+
+                <svg viewBox="0 0 24 24"
+                     fill="none"
+                     stroke="currentColor"
+                     stroke-width="1.6">
+
+                    <circle cx="12" cy="12" r="9"/>
+                    <ellipse cx="12" cy="12" rx="4" ry="9"/>
+                    <path d="M3 12h18"/>
+
+                </svg>
+
+                Visit Main Website
+
+            </button>
+
+            <!-- ANIIMS Family Website -->
+
+            <button type="button"
+                    class="btn btn-website"
+                    id="familyBtn">
+
+                <svg viewBox="0 0 24 24"
+                     fill="none"
+                     stroke="currentColor"
+                     stroke-width="1.6"
+                     stroke-linecap="round"
+                     stroke-linejoin="round">
+
+                    <rect x="9" y="2"
+                          width="6" height="6" rx="1"/>
+
+                    <rect x="2" y="16"
+                          width="6" height="6" rx="1"/>
+
+                    <rect x="16" y="16"
+                          width="6" height="6" rx="1"/>
+
+                    <path d="M12 8v4M5 16v-4h14v4"/>
+
+                </svg>
+
+                Visit ANIIMS Family Website
+
+            </button>
+
+        </div>
+
+    </section>
+
+    <p class="thank-you">
+        Thank you for choosing VISUAL ANIIMS.
+        <br>
+        We appreciate your trust in our creative services.
+    </p>
+
+</main>
+
+<!-- Footer -->
+
+<footer>
+
+    <div class="footer-inner">
+
+        <span>
+            © <span id="year">2026</span>
+            VISUAL ANIIMS. All rights reserved.
+        </span>
+
+        <span class="footer-brand">
+            CREATIVITY WITHOUT LIMITS.
+        </span>
+
+    </div>
+
+</footer>
+
+<!-- Notification -->
+
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+
+/* ==============================
+   CONFIGURATION
+   EDIT YOUR DETAILS HERE
+============================== */
+
+const CONFIG = {
+
+    websiteURL: "https://shamalmilinda.github.io/VISUAL-ANIIMS/",
+
+    familyURL: "https://shamalmilinda.github.io/ANIIMS-FAMILY/",
+
+    whatsappNumber: "94752143840",
+
+    whatsappMessage:
+        "Hello VISUAL ANIIMS! My project download access has expired. I would like to request renewed access."
+
+};
+
+/* ==============================
+   CURRENT YEAR
+============================== */
+
+document.getElementById("year").textContent =
+    new Date().getFullYear();
+
+/* ==============================
+   NOTIFICATION
+============================== */
+
+let toastTimer;
+
+function showToast(message){
+
+    const toast = document.getElementById("toast");
+
+    toast.textContent = message;
+
+    clearTimeout(toastTimer);
+
+    toast.classList.add("show");
+
+    toastTimer = setTimeout(() => {
+
+        toast.classList.remove("show");
+
+    },3500);
+
+}
+
+/* ==============================
+   OPEN LINKS
+============================== */
+
+function openLink(url){
+
+    try{
+
+        const destination = new URL(url);
+
+        if(destination.protocol !== "https:" &&
+           destination.protocol !== "http:"){
+
+            throw new Error("Invalid URL");
+
+        }
+
+        window.open(
+            destination.href,
+            "_blank",
+            "noopener,noreferrer"
+        );
+
+    }catch(error){
+
+        showToast("This link is not configured yet.");
+
+    }
+
+}
+
+/* ==============================
+   WHATSAPP
+============================== */
+
+document.getElementById("whatsappBtn")
+.addEventListener("click",()=>{
+
+    const number = CONFIG.whatsappNumber;
+
+    if(!/^\d{8,15}$/.test(number)){
+
+        showToast(
+            "WhatsApp contact is not configured yet."
+        );
+
+        return;
+
+    }
+
+    const message = encodeURIComponent(
+        CONFIG.whatsappMessage
+    );
+
+    openLink(
+        `https://wa.me/${number}?text=${message}`
+    );
+
+});
+
+/* ==============================
+   MAIN WEBSITE
+============================== */
+
+document.getElementById("websiteBtn")
+.addEventListener("click",()=>{
+
+    openLink(CONFIG.websiteURL);
+
+});
+
+/* ==============================
+   ANIIMS FAMILY WEBSITE
+============================== */
+
+document.getElementById("familyBtn")
+.addEventListener("click",()=>{
+
+    openLink(CONFIG.familyURL);
+
+});
+
+</script>
+
+</body>
+</html>

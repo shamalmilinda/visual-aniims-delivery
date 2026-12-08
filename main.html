@@ -1,0 +1,1567 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<meta name="theme-color" content="#080b12">
+
+<title>Client delivery portal</title>
+<link rel="icon" href="assets/VISUAL ANIIMS.jpg" type="image/gif/png/jpg">
+
+<script>
+
+if(
+    sessionStorage.getItem("visualAniimsLogin")
+    !== "authenticated"
+){
+
+    window.location.replace("index.html");
+
+}
+
+</script>
+
+<style>
+
+/* ==============================
+   RESET & VARIABLES
+============================== */
+
+:root{
+    --background:#080b12;
+    --surface:#111722;
+    --text:#ffffff;
+    --muted:#9ca3af;
+    --border:rgba(255,255,255,0.10);
+    --success:#86efac;
+}
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    font-family:Arial, Helvetica, sans-serif;
+    background:var(--background);
+    color:var(--text);
+
+    min-height:100vh;
+    min-height:100dvh;
+
+    display:flex;
+    flex-direction:column;
+
+    overflow-x:hidden;
+    isolation:isolate;
+}
+
+a{
+    color:inherit;
+    text-decoration:none;
+}
+
+button{
+    font:inherit;
+}
+
+button,a{
+    -webkit-tap-highlight-color:transparent;
+}
+
+button:focus-visible,
+a:focus-visible{
+    outline:2px solid #86efac;
+    outline-offset:5px;
+}
+
+/* ==============================
+   ANIMATED BACKGROUND
+============================== */
+
+.background{
+    position:fixed;
+    inset:0;
+    overflow:hidden;
+    pointer-events:none;
+    z-index:-1;
+}
+
+.glow{
+    position:absolute;
+    border-radius:50%;
+    filter:blur(110px);
+    animation:floatGlow 12s ease-in-out infinite alternate;
+}
+
+.glow-one{
+    width:clamp(250px,45vw,650px);
+    aspect-ratio:1;
+    background:rgba(65,100,255,0.15);
+    top:-20%;
+    left:-15%;
+}
+
+.glow-two{
+    width:clamp(250px,40vw,550px);
+    aspect-ratio:1;
+    background:rgba(130,70,255,0.12);
+    bottom:-20%;
+    right:-10%;
+    animation-delay:-5s;
+}
+
+.grid-background{
+    position:absolute;
+    inset:0;
+
+    background-image:
+        linear-gradient(
+            rgba(255,255,255,0.025) 1px,
+            transparent 1px
+        ),
+        linear-gradient(
+            90deg,
+            rgba(255,255,255,0.025) 1px,
+            transparent 1px
+        );
+
+    background-size:60px 60px;
+    mask-image:linear-gradient(
+        to bottom,
+        black,
+        transparent
+    );
+}
+
+/* ==============================
+   HEADER
+============================== */
+
+header{
+    width:100%;
+    border-bottom:1px solid var(--border);
+    background:rgba(8,11,18,0.65);
+    backdrop-filter:blur(20px);
+    -webkit-backdrop-filter:blur(20px);
+}
+
+.navbar{
+    width:min(100%,1440px);
+    margin:auto;
+
+    min-height:85px;
+
+    padding:18px clamp(18px,5vw,65px);
+
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:20px;
+}
+
+.brand{
+    display:flex;
+    align-items:center;
+    gap:13px;
+}
+
+.logo{
+    width:46px;
+    height:46px;
+    flex-shrink:0;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    background:transparent;
+    border-radius:12px;
+    overflow:hidden;
+}
+
+.logo img{
+    width:100%;
+    height:100%;
+    object-fit:contain;
+    display:block;
+}
+
+.brand-name{
+    font-size:clamp(14px,2vw,19px);
+    font-weight:800;
+    letter-spacing:1.5px;
+}
+
+.brand-description{
+    font-size:10px;
+    color:var(--muted);
+    letter-spacing:2px;
+    margin-top:5px;
+}
+
+.portal-label{
+    display:flex;
+    align-items:center;
+    gap:8px;
+
+    font-size:12px;
+    color:var(--muted);
+}
+
+.portal-label svg{
+    width:19px;
+    height:19px;
+}
+
+/* ==============================
+   MAIN LAYOUT
+============================== */
+
+main{
+    flex:1;
+
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+
+    width:100%;
+
+    padding:clamp(35px,7vw,90px)
+            clamp(16px,4vw,30px);
+
+    gap:35px;
+}
+
+/* ==============================
+   HERO SECTION
+============================== */
+
+.hero{
+    width:100%;
+    max-width:800px;
+    text-align:center;
+    animation:fadeUp 0.8s ease both;
+}
+
+.eyebrow{
+    display:inline-flex;
+    align-items:center;
+    gap:9px;
+
+    font-size:11px;
+    letter-spacing:2px;
+    font-weight:600;
+    color:#b9c2d1;
+
+    margin-bottom:22px;
+}
+
+.eyebrow::before{
+    content:"";
+    width:7px;
+    height:7px;
+    border-radius:50%;
+    background:var(--success);
+    box-shadow:0 0 12px var(--success);
+}
+
+.hero h1{
+    font-size:clamp(38px,7vw,82px);
+    line-height:1.05;
+    letter-spacing:-0.045em;
+    font-weight:800;
+    margin-bottom:20px;
+}
+
+.hero h1 span{
+    display:block;
+
+    background:linear-gradient(
+        90deg,
+        #ffffff,
+        #8290ad
+    );
+
+    background-clip:text;
+    -webkit-background-clip:text;
+    -webkit-text-fill-color:transparent;
+}
+
+.hero p{
+    font-size:clamp(14px,2vw,17px);
+    line-height:1.8;
+    color:var(--muted);
+}
+
+/* ==============================
+   DELIVERY CARD
+============================== */
+
+.delivery-card{
+    width:100%;
+    max-width:620px;
+
+    background:linear-gradient(
+        145deg,
+        rgba(255,255,255,0.065),
+        rgba(255,255,255,0.025)
+    );
+
+    border:1px solid var(--border);
+
+    border-radius:26px;
+
+    padding:clamp(22px,5vw,40px);
+
+    backdrop-filter:blur(25px);
+    -webkit-backdrop-filter:blur(25px);
+
+    box-shadow:
+        0 25px 80px rgba(0,0,0,0.3),
+        inset 0 1px 0 rgba(255,255,255,0.05);
+
+    animation:fadeUp 0.9s 0.15s ease both;
+}
+
+.card-top{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    flex-wrap:wrap;
+    gap:15px;
+    margin-bottom:25px;
+}
+
+.folder-icon{
+    width:65px;
+    height:65px;
+
+    display:grid;
+    place-items:center;
+
+    background:rgba(255,255,255,0.06);
+    border:1px solid var(--border);
+    border-radius:17px;
+}
+
+.folder-icon svg{
+    width:32px;
+    height:32px;
+    color:#dce5f4;
+}
+
+.status-badge{
+    display:flex;
+    align-items:center;
+    gap:8px;
+
+    padding:9px 13px;
+
+    background:rgba(134,239,172,0.08);
+    border:1px solid rgba(134,239,172,0.18);
+
+    border-radius:50px;
+
+    color:var(--success);
+    font-size:11px;
+    font-weight:600;
+}
+
+.status-dot{
+    width:7px;
+    height:7px;
+    border-radius:50%;
+    background:var(--success);
+    animation:statusPulse 2s infinite;
+}
+
+.delivery-card h2{
+    font-size:clamp(23px,4vw,32px);
+    letter-spacing:-0.8px;
+    margin-bottom:12px;
+}
+
+.description{
+    font-size:14px;
+    line-height:1.8;
+    color:var(--muted);
+}
+
+/* ==============================
+   PROJECT DETAILS
+============================== */
+
+.project-details{
+    margin:26px 0;
+    padding:20px 0;
+
+    border-top:1px solid var(--border);
+    border-bottom:1px solid var(--border);
+
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:22px;
+}
+
+.detail-item{
+    min-width:0;
+}
+
+.detail-label{
+    font-size:10px;
+    letter-spacing:1.5px;
+    color:var(--muted);
+    text-transform:uppercase;
+    margin-bottom:9px;
+}
+
+.detail-value{
+    font-size:14px;
+    font-weight:600;
+    line-height:1.5;
+    overflow-wrap:anywhere;
+}
+
+.completed{
+    color:var(--success);
+}
+
+/* ==============================
+   PROGRESS BAR
+============================== */
+
+.progress-section{
+    margin:25px 0;
+}
+
+.progress-header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:14px;
+    font-size:14px;
+    color:#9ca3af;
+}
+
+#progressPercentage{
+    color:#86efac;
+    font-weight:700;
+}
+
+.progress-track{
+    width:100%;
+    height:6px;
+    background:rgba(255,255,255,0.08);
+    border-radius:50px;
+    overflow:hidden;
+}
+
+.progress-fill{
+    width:0%;
+    height:100%;
+
+    background:linear-gradient(
+        90deg,
+        #4ade80,
+        #bbf7d0
+    );
+
+    border-radius:50px;
+    transition:width 1.5s ease;
+}
+
+.progress-info{
+    display:flex;
+    justify-content:space-between;
+    gap:10px;
+
+    font-size:12px;
+    color:var(--muted);
+
+    margin-bottom:12px;
+}
+
+.progress-info span:last-child{
+    color:var(--success);
+}
+
+.progress-track{
+    width:100%;
+    height:5px;
+    border-radius:20px;
+    background:rgba(255,255,255,0.08);
+    overflow:hidden;
+}
+
+.progress-fill{
+    width:100%;
+    height:100%;
+
+    background:linear-gradient(
+        90deg,
+        #4ade80,
+        #bbf7d0
+    );
+
+    border-radius:20px;
+
+    transform-origin:left;
+    animation:progressLoad 1.8s ease both;
+}
+
+/* ==============================
+   BUTTONS
+============================== */
+
+.actions{
+    display:flex;
+    flex-direction:column;
+    gap:13px;
+}
+
+.btn{
+    width:100%;
+    min-height:58px;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:11px;
+
+    padding:16px 20px;
+
+    border-radius:13px;
+    border:1px solid transparent;
+
+    font-size:14px;
+    font-weight:700;
+
+    cursor:pointer;
+
+    transition:
+        transform 0.25s ease,
+        background 0.25s ease,
+        box-shadow 0.25s ease;
+
+    text-align:center;
+}
+
+.btn svg{
+    width:20px;
+    height:20px;
+    flex-shrink:0;
+}
+
+.btn-download{
+    background:#ffffff;
+    color:#080b12;
+    box-shadow:0 5px 25px rgba(255,255,255,0.08);
+}
+
+.btn-website{
+    background:rgba(255,255,255,0.035);
+    border-color:var(--border);
+    color:#ffffff;
+}
+
+@media(hover:hover){
+
+    .btn-download:hover{
+        transform:translateY(-3px);
+        background:#e3e9f2;
+        box-shadow:0 10px 35px rgba(255,255,255,0.15);
+    }
+
+    .btn-website:hover{
+        transform:translateY(-3px);
+        background:rgba(255,255,255,0.09);
+    }
+}
+
+.btn:active{
+    transform:scale(0.98);
+}
+
+/* ==============================
+   CLOUD INFORMATION
+============================== */
+
+.cloud-info{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:8px;
+
+    color:var(--muted);
+    font-size:11px;
+    line-height:1.5;
+
+    margin-top:22px;
+    text-align:center;
+}
+
+.cloud-info svg{
+    width:17px;
+    height:17px;
+    flex-shrink:0;
+}
+
+/* ==============================
+   SUPPORT
+============================== */
+
+.support{
+    text-align:center;
+    color:var(--muted);
+    font-size:13px;
+    line-height:1.8;
+    animation:fadeUp 1s 0.3s ease both;
+}
+
+.support a{
+    color:#ffffff;
+    font-weight:600;
+    margin-left:5px;
+    text-decoration:underline;
+    text-underline-offset:4px;
+}
+
+/* ==============================
+   FOOTER
+============================== */
+
+footer{
+    width:100%;
+    border-top:1px solid var(--border);
+}
+
+.footer-inner{
+    width:min(100%,1440px);
+    margin:auto;
+
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+
+    gap:15px;
+
+    padding:24px clamp(18px,5vw,65px);
+
+    font-size:11px;
+    color:var(--muted);
+}
+
+.footer-brand{
+    letter-spacing:1.5px;
+    font-weight:600;
+}
+
+/* ==============================
+   NOTIFICATION
+============================== */
+
+.toast{
+    position:fixed;
+
+    bottom:max(20px,env(safe-area-inset-bottom));
+    right:20px;
+
+    width:min(360px,calc(100% - 40px));
+
+    background:#151d2b;
+    border:1px solid rgba(255,255,255,0.15);
+
+    border-radius:14px;
+    padding:18px;
+
+    display:flex;
+    align-items:center;
+    gap:12px;
+
+    font-size:13px;
+    line-height:1.6;
+
+    opacity:0;
+    visibility:hidden;
+    transform:translateY(20px);
+
+    transition:0.3s ease;
+    z-index:100;
+
+    box-shadow:0 15px 40px rgba(0,0,0,0.4);
+}
+
+.toast.show{
+    opacity:1;
+    visibility:visible;
+    transform:translateY(0);
+}
+
+.toast-icon{
+    color:var(--success);
+    font-size:23px;
+}
+
+/* ==============================
+   ANIMATIONS
+============================== */
+
+@keyframes fadeUp{
+    from{
+        opacity:0;
+        transform:translateY(22px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+@keyframes floatGlow{
+    from{
+        transform:translate(0,0);
+    }
+    to{
+        transform:translate(100px,60px);
+    }
+}
+
+@keyframes statusPulse{
+    0%,100%{
+        box-shadow:0 0 0 0 rgba(134,239,172,0.3);
+    }
+    50%{
+        box-shadow:0 0 0 5px rgba(134,239,172,0);
+    }
+}
+
+@keyframes progressLoad{
+    from{
+        transform:scaleX(0);
+    }
+    to{
+        transform:scaleX(1);
+    }
+}
+
+/* ==============================
+   RESPONSIVE DESIGN
+============================== */
+
+@media(max-width:768px){
+
+    .navbar{
+        min-height:75px;
+    }
+
+    main{
+        gap:28px;
+    }
+
+    .hero h1{
+        font-size:clamp(38px,8vw,62px);
+    }
+}
+
+@media(max-width:480px){
+
+    .navbar{
+        padding:15px 18px;
+    }
+
+    .logo{
+        width:40px;
+        height:40px;
+        font-size:17px;
+    }
+
+    .brand-description{
+        font-size:8px;
+        letter-spacing:1.2px;
+    }
+
+    .portal-label span{
+        display:none;
+    }
+
+    .delivery-card{
+        border-radius:20px;
+    }
+
+    .hero h1{
+        font-size:clamp(34px,10vw,48px);
+    }
+
+    .eyebrow{
+        font-size:9px;
+        letter-spacing:1.3px;
+    }
+
+    .project-details{
+        gap:18px;
+    }
+
+    .detail-value{
+        font-size:13px;
+    }
+
+    .btn{
+        min-height:54px;
+        font-size:13px;
+    }
+
+    .footer-inner{
+        flex-direction:column;
+        text-align:center;
+        gap:10px;
+    }
+}
+
+@media(max-width:340px){
+
+    .project-details{
+        grid-template-columns:1fr;
+    }
+
+    .delivery-card{
+        padding:18px;
+    }
+
+    .brand-name{
+        letter-spacing:0.5px;
+    }
+}
+
+/* Landscape & Short Screens */
+
+@media(max-height:600px) and (orientation:landscape){
+
+    main{
+        justify-content:flex-start;
+        padding-top:30px;
+        padding-bottom:30px;
+    }
+
+    .hero h1{
+        font-size:38px;
+    }
+}
+
+/* Reduced Motion Accessibility */
+
+@media(prefers-reduced-motion:reduce){
+
+    *,
+    *::before,
+    *::after{
+        animation:none !important;
+        transition:none !important;
+        scroll-behavior:auto !important;
+    }
+}
+
+/* WhatsApp Button */
+
+.btn-whatsapp{
+    background:#25D366;
+    color:#071b10;
+    border:1px solid rgba(37,211,102,0.3);
+
+    box-shadow:
+        0 5px 25px rgba(37,211,102,0.15);
+
+    transition:0.3s ease;
+}
+
+@media(hover:hover){
+
+    .btn-whatsapp:hover{
+        background:#20bd5a;
+        transform:translateY(-3px);
+
+        box-shadow:
+            0 8px 35px rgba(37,211,102,0.35);
+    }
+
+}
+
+.btn-whatsapp:active{
+    transform:scale(0.98);
+}
+
+/* Download Expiration */
+
+.expiry-detail{
+    grid-column:1 / -1;
+}
+
+.expiry-text{
+    color:#fbbf24;
+    font-weight:600;
+}
+
+/* Expiration Notice */
+
+.expiry-notice{
+    width:100%;
+
+    padding:16px 18px;
+    margin-bottom:25px;
+
+    background:rgba(251,191,36,0.05);
+    border:1px solid rgba(251,191,36,0.20);
+
+    border-radius:12px;
+}
+
+.expiry-title{
+    color:#fbbf24;
+    font-size:13px;
+    font-weight:700;
+    margin-bottom:8px;
+}
+
+.expiry-notice p{
+    color:#b9bec8;
+    font-size:12px;
+    line-height:1.8;
+}
+
+@media(max-width:480px){
+
+    .expiry-notice{
+        padding:14px;
+    }
+
+    .expiry-notice p{
+        font-size:11px;
+    }
+
+}
+
+/* WhatsApp Contact Button */
+
+.btn-whatsapp{
+    background:#25D366;
+    color:#071b10;
+    border:1px solid rgba(37,211,102,0.3);
+    text-decoration:none;
+
+    box-shadow:0 5px 25px rgba(37,211,102,0.15);
+
+    transition:all 0.3s ease;
+}
+
+@media(hover:hover){
+
+    .btn-whatsapp:hover{
+        background:#20bd5a;
+        transform:translateY(-3px);
+
+        box-shadow:0 8px 35px rgba(37,211,102,0.30);
+    }
+
+}
+
+.btn-whatsapp:active{
+    transform:scale(0.98);
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- Animated Background -->
+
+<div class="background" aria-hidden="true">
+    <div class="glow glow-one"></div>
+    <div class="glow glow-two"></div>
+    <div class="grid-background"></div>
+</div>
+
+<!-- Header -->
+
+<header>
+
+    <nav class="navbar">
+
+        <div class="brand">
+
+            <div class="logo">
+            <img src="assets/VISUAL ANIIMS.jpg" alt="VISUAL ANIIMS Logo">
+            </div>
+
+            <div>
+                <div class="brand-name">
+                    VISUAL ANIIMS
+                </div>
+
+                <div class="brand-description">
+                    CLIENT DELIVERY PORTAL
+                </div>
+            </div>
+
+        </div>
+
+        <div class="portal-label">
+
+            <svg viewBox="0 0 24 24"
+                 fill="none"
+                 stroke="currentColor"
+                 stroke-width="1.5">
+                <path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11z"/>
+                <path d="m9 12 2 2 4-4"/>
+            </svg>
+
+            <span>Client Portal</span>
+
+        </div>
+
+    </nav>
+
+</header>
+
+<!-- Main Content -->
+
+<main>
+
+    <section class="hero">
+
+        <div class="eyebrow">
+            THE FINAL DELIVERY EXPERIENCE
+        </div>
+
+        <h1>
+            Your Vision.
+            <span>Your Project.</span>
+        </h1>
+
+        <p>
+            Crafted with precision.
+            Delivered with care.
+        </p>
+
+    </section>
+
+    <!-- Project Delivery Card -->
+
+    <section class="delivery-card">
+
+        <div class="card-top">
+
+            <div class="folder-icon">
+
+                <svg viewBox="0 0 24 24"
+                     fill="none"
+                     stroke="currentColor"
+                     stroke-width="1.5"
+                     stroke-linecap="round"
+                     stroke-linejoin="round">
+
+                    <path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+
+                    <path d="m9 14 2 2 4-4"/>
+
+                </svg>
+
+            </div>
+
+            <div class="status-badge">
+                <span class="status-dot"></span>
+                Ready for delivery
+            </div>
+
+        </div>
+
+        <h2>Your project is ready.</h2>
+
+        <p class="description">
+            Thank you for choosing VISUAL ANIIMS.
+            Your completed project files are now
+            available through our cloud delivery service.
+        </p>
+
+        <!-- Project Information -->
+
+        <div class="project-details">
+
+            <div class="detail-item">
+                <div class="detail-label">Client</div>
+                <div class="detail-value" id="clientName">
+                    Valued Client
+                </div>
+            </div>
+
+            <div class="detail-item">
+                <div class="detail-label">Project</div>
+                <div class="detail-value" id="projectName">
+                    Creative Project
+                </div>
+            </div>
+
+            <div class="detail-item">
+                <div class="detail-label">Project ID</div>
+                <div class="detail-value" id="projectID">
+                    VA-2026-001
+                </div>
+            </div>
+
+            <div class="detail-item">
+                <div class="detail-label">Status</div>
+                <div class="detail-value completed">
+                    Completed
+                </div>
+            </div>
+
+            <div class="detail-item expiry-detail">
+
+    <div class="detail-label">
+        Download Availability
+    </div>
+
+    <div class="detail-value expiry-text">
+        Available for 48 hours only
+    </div>
+
+</div>
+
+        </div>
+
+        <!-- Progress -->
+
+        <div class="expiry-notice">
+
+    <div class="expiry-title">
+        ⚠ Important Notice
+    </div>
+
+    <p>
+        Please download and securely store your
+        project files within 48 hours.
+        The download link will be deactivated
+        after this period.
+    </p>
+
+</div>
+
+        <div class="progress-section">
+
+    <div class="progress-header">
+
+        <span>Project Completion</span>
+
+        <span id="progressPercentage">0%</span>
+
+    </div>
+
+    <div class="progress-track">
+
+        <div class="progress-fill"
+             id="progressFill"></div>
+
+    </div>
+
+</div>
+
+        <!-- Action Buttons -->
+
+        <div class="actions">
+
+            
+
+            <button type="button"
+                    class="btn btn-download"
+                    id="downloadBtn">
+
+                <svg viewBox="0 0 24 24"
+                     fill="none"
+                     stroke="currentColor"
+                     stroke-width="1.8"
+                     stroke-linecap="round"
+                     stroke-linejoin="round">
+
+                    <path d="M12 3v12"/>
+                    <path d="m7 10 5 5 5-5"/>
+                    <path d="M4 16v4h16v-4"/>
+
+                </svg>
+
+                Download Project Files
+
+            </button>
+
+            <a href="https://wa.me/94752143840"
+   target="_blank"
+   rel="noopener noreferrer"
+   class="btn btn-whatsapp">
+
+    <svg viewBox="0 0 24 24"
+         fill="none"
+         stroke="currentColor"
+         stroke-width="1.8"
+         stroke-linecap="round"
+         stroke-linejoin="round">
+
+        <path d="M21 11.5a9 9 0 0 1-9 9
+                 9 9 0 0 1-4-.9L3 21l1.4-5
+                 a9 9 0 1 1 16.6-4.5z"/>
+
+        <path d="M8 8c0 4 4 8 8 8l1-2-3-2-1 1
+                 c-2-1-3-2-3-3l1-1-2-3z"/>
+
+    </svg>
+
+    Contact via WhatsApp
+
+    
+
+</a>
+
+            <button type="button"
+                    class="btn btn-website"
+                    id="websiteBtn">
+
+                <svg viewBox="0 0 24 24"
+                     fill="none"
+                     stroke="currentColor"
+                     stroke-width="1.6">
+
+                    <circle cx="12" cy="12" r="9"/>
+                    <ellipse cx="12" cy="12" rx="4" ry="9"/>
+                    <path d="M3 12h18"/>
+
+                </svg>
+
+                Visit Visual Aniims Website
+
+                <svg viewBox="0 0 24 24"
+                     fill="none"
+                     stroke="currentColor"
+                     stroke-width="1.6">
+
+                    <path d="M7 17 17 7"/>
+                    <path d="M7 7h10v10"/>
+
+                </svg>
+
+            </button>
+
+            <button type="button"
+        class="btn btn-website"
+        id="familyBtn">
+
+    <svg viewBox="0 0 24 24"
+         fill="none"
+         stroke="currentColor"
+         stroke-width="1.6"
+         stroke-linecap="round"
+         stroke-linejoin="round">
+
+        <rect x="9" y="2" width="6" height="6" rx="1"/>
+        <rect x="2" y="16" width="6" height="6" rx="1"/>
+        <rect x="16" y="16" width="6" height="6" rx="1"/>
+        <path d="M12 8v4M5 16v-4h14v4"/>
+
+    </svg>
+
+    Visit Aniims Family Website
+
+    <svg viewBox="0 0 24 24"
+         fill="none"
+         stroke="currentColor"
+         stroke-width="1.6">
+
+        <path d="M7 17 17 7"/>
+        <path d="M7 7h10v10"/>
+
+    </svg>
+
+</button>
+
+        </div>
+
+        <div class="cloud-info">
+
+            <svg viewBox="0 0 24 24"
+                 fill="none"
+                 stroke="currentColor"
+                 stroke-width="1.5">
+
+                <path d="M6 18a5 5 0 1 1 1-9.9A7 7 0 0 1 20 11a3.5 3.5 0 0 1-1 7z"/>
+
+            </svg>
+
+            Cloud-hosted project files
+
+        </div>
+
+    </section>
+
+    <!-- Customer Support -->
+
+    <div class="support">
+
+        Need assistance with your project?
+
+        <a href="https://wa.me/94752143840" id="supportLink">
+            Contact Support
+        </a>
+
+    </div>
+
+</main>
+
+<!-- Footer -->
+
+<footer>
+
+    <div class="footer-inner">
+
+        <span>
+            © <span id="year">2026</span>
+            VISUAL ANIIMS. All rights reserved.
+        </span>
+
+        <span class="footer-brand">
+            CREATIVITY WITHOUT LIMITS.
+        </span>
+
+    </div>
+
+</footer>
+
+<!-- Notification -->
+
+<div class="toast" id="toast" role="status">
+
+    <div class="toast-icon">✓</div>
+
+    <div id="toastMessage">
+        Opening your project files...
+    </div>
+
+</div>
+
+<script>
+
+/* ==============================
+   PROJECT CONFIGURATION
+
+   EDIT YOUR DETAILS HERE
+============================== */
+
+const CONFIG = {
+
+    clientName: "Mr.Rahal",
+
+    projectName: "Stage Design",
+
+    projectID: "VA-2026-143",
+
+    projectProgress: 100,
+
+    downloadURL: "https://drive.google.com/drive/folders/1UB8wAmQYCGwK_8h57XRZGo5T66EYXR5z?usp=sharing",
+
+    websiteURL: "https://shamalmilinda.github.io/VISUAL-ANIIMS/",
+
+    familyURL: "https://shamalmilinda.github.io/ANIIMS-FAMILY/",
+
+    supportEmail: "visualaniims23@gmail.com"
+
+
+};
+
+/* ==============================
+   LOAD PROJECT DETAILS
+============================== */
+
+document.getElementById("clientName").textContent =
+    CONFIG.clientName;
+
+document.getElementById("projectName").textContent =
+    CONFIG.projectName;
+
+document.getElementById("projectID").textContent =
+    CONFIG.projectID;
+
+document.getElementById("year").textContent =
+    new Date().getFullYear();
+
+/* ==============================
+   TOAST NOTIFICATION
+============================== */
+
+let toastTimer;
+
+function showToast(message){
+
+    const toast = document.getElementById("toast");
+
+    document.getElementById("toastMessage").textContent =
+        message;
+
+    clearTimeout(toastTimer);
+
+    toast.classList.add("show");
+
+    toastTimer = setTimeout(() => {
+
+        toast.classList.remove("show");
+
+    },3500);
+
+}
+
+/* ==============================
+   OPEN CONFIGURED URL
+============================== */
+
+function openLink(url,message){
+
+    try{
+
+        const destination = new URL(url);
+
+        if(destination.protocol !== "https:" &&
+           destination.protocol !== "http:"){
+
+            throw new Error("Invalid URL");
+
+        }
+
+        window.open(
+            destination.href,
+            "_blank",
+            "noopener,noreferrer"
+        );
+
+        showToast(message);
+
+    }catch(error){
+
+        showToast(
+            "This link is not configured yet."
+        );
+
+    }
+
+}
+
+/* ==============================
+   DOWNLOAD PROJECT
+============================== */
+
+document.getElementById("downloadBtn")
+.addEventListener("click",()=>{
+
+    openLink(
+        CONFIG.downloadURL,
+        "Opening your cloud project files..."
+    );
+
+});
+
+/* ==============================
+   MAIN WEBSITE
+============================== */
+
+document.getElementById("websiteBtn")
+.addEventListener("click",()=>{
+
+    openLink(
+        CONFIG.websiteURL,
+        "Opening VISUAL ANIIMS..."
+    );
+
+});
+
+/* ==============================
+   CUSTOMER SUPPORT
+============================== */
+
+document.getElementById("supportLink")
+.addEventListener("click",(event)=>{
+
+    event.preventDefault();
+
+    if(!CONFIG.supportEmail){
+
+        showToast(
+            "Support email is not configured yet."
+        );
+
+        return;
+
+    }
+
+    window.location.href =
+        "mailto:" + CONFIG.supportEmail;
+
+});
+
+/* ==============================
+   ANIIMS FAMILY WEBSITE
+============================== */
+
+document.getElementById("familyBtn")
+.addEventListener("click", () => {
+
+    openLink(
+        CONFIG.familyURL,
+        "Opening ANIIMS Family Website..."
+    );
+
+});
+
+/* Project Access Expiration */
+
+const expiryDate = new Date(
+    "2026-12-09T08:00:00+05:30"
+).getTime();
+
+function checkExpiration(){
+
+    if(Date.now() >= expiryDate){
+
+        window.location.replace("main.html");
+
+    }
+
+}
+
+checkExpiration();
+
+setInterval(checkExpiration,1000);
+
+/* PROJECT PROGRESS */
+
+const progress = Math.min(
+    100,
+    Math.max(0, Number(CONFIG.projectProgress) || 0)
+);
+
+document.getElementById("progressPercentage")
+    .textContent = progress + "%";
+
+requestAnimationFrame(() => {
+    document.getElementById("progressFill")
+        .style.width = progress + "%";
+});
+
+
+
+</script>
+
+</body>
+</html>
