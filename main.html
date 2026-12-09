@@ -11,18 +11,7 @@
 <title>Client delivery portal</title>
 <link rel="icon" href="assets/VISUAL ANIIMS.jpg" type="image/gif/png/jpg">
 
-<script>
 
-if(
-    sessionStorage.getItem("visualAniimsLogin")
-    !== "authenticated"
-){
-
-    window.location.replace("index.html");
-
-}
-
-</script>
 
 <style>
 
@@ -1534,7 +1523,7 @@ function checkExpiration(){
 
     if(Date.now() >= expiryDate){
 
-        window.location.replace("main.html");
+        window.location.replace("Expired.html");
 
     }
 
